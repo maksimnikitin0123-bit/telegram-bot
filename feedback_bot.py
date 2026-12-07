@@ -1099,10 +1099,9 @@ async def start_health_server() -> web.AppRunner | None:
         return None
 
     app = web.Application()
+    # В aiohttp add_get автоматически поддерживает и GET, и HEAD (для UptimeRobot/cron-job.org)
     app.router.add_get("/", health_check)
-    app.router.add_head("/", health_check)
     app.router.add_get("/health", health_check)
-    app.router.add_head("/health", health_check)
 
     runner = web.AppRunner(app)
     await runner.setup()
